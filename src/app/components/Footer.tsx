@@ -69,22 +69,44 @@ export function Footer({ darkMode }: FooterProps) {
             </div>
 
             {/* Social Links */}
-            <div className="flex gap-3">
-              {[
-                { icon: Linkedin, label: "LinkedIn" },
-                { icon: Twitter, label: "Twitter" },
-                { icon: Instagram, label: "Instagram" },
-                { icon: Youtube, label: "YouTube" },
-              ].map(({ icon: Icon, label }) => (
-                <button
-                  key={label}
-                  title={label}
-                  className="w-8 h-8 rounded-lg bg-white/5 hover:bg-violet-500/20 flex items-center justify-center transition-colors border border-white/8 hover:border-violet-500/30"
-                >
-                  <Icon className="w-3.5 h-3.5 text-gray-400 hover:text-violet-400" />
-                </button>
-              ))}
-            </div>
+            {/* Social Links */}
+<div className="flex gap-3">
+  {[
+    {
+      icon: Linkedin,
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/dodoaiin/about/",
+    },
+    {
+      icon: Twitter,
+      label: "Twitter",
+      href: "https://twitter.com/dodoai",
+    },
+    {
+      icon: Instagram,
+      label: "Instagram",
+      href: "https://instagram.com/dodoai",
+    },
+    {
+      icon: Youtube,
+      label: "YouTube",
+      href: "https://youtube.com/@dodoai",
+    },
+  ].map(({ icon: Icon, label, href }) => (
+    <motion.a
+      key={label}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={label}
+      whileHover={{ scale: 1.12, y: -2 }}
+      whileTap={{ scale: 0.95 }}
+      className="w-9 h-9 rounded-xl bg-white/5 hover:bg-violet-500/20 flex items-center justify-center transition-all duration-300 border border-white/10 hover:border-violet-500/40 shadow-sm hover:shadow-violet-500/20"
+    >
+      <Icon className="w-4 h-4 text-gray-400 hover:text-violet-400 transition-colors duration-300" />
+    </motion.a>
+  ))}
+</div>
           </div>
 
           {/* Link Columns */}
